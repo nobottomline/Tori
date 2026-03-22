@@ -1,0 +1,19 @@
+import { type HTMLAttributes, forwardRef } from 'react'
+import { cn } from '../lib/utils'
+
+export const ScrollArea = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+	({ className, children, ...props }, ref) => (
+		<div
+			ref={ref}
+			className={cn(
+				'overflow-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border/50 [&::-webkit-scrollbar-track]:bg-transparent hover:[&::-webkit-scrollbar-thumb]:bg-border',
+				className,
+			)}
+			{...props}
+		>
+			{children}
+		</div>
+	),
+)
+
+ScrollArea.displayName = 'ScrollArea'
